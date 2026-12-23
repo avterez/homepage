@@ -1,17 +1,29 @@
 var TICKER_HISTORY_KEY = 'startpage_ticker_history';
 var TICKER_HISTORY_MAX = 10;
 
+function normalizeTickerHistory(list) {
+    if (!Array.isArray(list)) return [];
+    return list.map(function (item) {
+        return String(item || '').trim().toUpperCase();
+    }).filter(Boolean).slice(0, TICKER_HISTORY_MAX);
+}
+
 function readTickerHistory() {
     try {
         var raw = localStorage.getItem(TICKER_HISTORY_KEY);
         var parsed = raw ? JSON.parse(raw) : [];
-        if (!Array.isArray(parsed)) return [];
-        return parsed.map(function (item) {
-            return String(item || '').trim().toUpperCase();
-        }).filter(Boolean).slice(0, TICKER_HISTORY_MAX);
+        return normalizeTickerHistory(parsed);
     } catch (e) {
         return [];
     }
+}
+
+function saveTickerHistory(list) {
+    var next = normalizeTickerHistory(list);
+    try {
+        localStorage.setItem(TICKER_HISTORY_KEY, JSON.stringify(next));
+    } catch (e) { /* ignore quota / private mode */ }
+    return next;
 }
 
 function rememberTickerLookup(ticker) {
@@ -299,6 +311,24 @@ function bindTickerNotes() {
         input.addEventListener('input', function () {
             saveTickerNotes(input.value);
         });
+    }
+}
+
+/** Apply ticker backup fields. Missing fields keep the saved values. */
+function applyTickerBackup(data) {
+    if (!data || typeof data !== 'object') return;
+    if (data.tickerHistory !== undefined && Array.isArray(data.tickerHistory)) {
+        saveTickerHistory(data.tickerHistory);
+        if (typeof renderTickerHistoryList === 'function') renderTickerHistoryList();
+    }
+    if (data.tickerLookupDefault !== undefined) {
+        saveDefaultTickerLookup(data.tickerLookupDefault);
+        if (typeof syncTickerDefaultRadios === 'function') syncTickerDefaultRadios();
+    }
+    if (data.tickerNotes !== undefined) {
+        saveTickerNotes(data.tickerNotes == null ? '' : data.tickerNotes);
+        var input = document.getElementById('ticker-notes-input');
+        if (input) input.value = readTickerNotes();
     }
 }
 

@@ -363,6 +363,9 @@ Primary CRUD surface for link records (`#modal`). Full component design: **§6.1
   mobileLinkDescriptionSeconds: number,
   emojiDescriptionSeconds: number,
   snowEffect: 'snow' | 'none' | 'season' | 'leaves' | 'fluff' | 'butterflies',  // older files may still use boolean true/false
+  tickerHistory?: string[],       // Last 10; missing keeps the saved list
+  tickerLookupDefault?: string,   // yahoo | finviz | google; missing keeps the saved choice
+  tickerNotes?: string,           // Notes text; missing keeps the saved notes
   lastSynced?: string,            // ISO — gist export only
   github: {
     username: string,
@@ -475,6 +478,9 @@ Starter link pack shipped with the repo. Used for first-run seed and as the file
 | `startpage_snow_color` | Snowflake color (`--snow-color`) |
 | `startpage_mobile_link_desc_seconds` | Compact description tooltip seconds on mobile (default 5) |
 | `startpage_emoji_desc_seconds` | Emoji full-description tip seconds (default 4) |
+| `startpage_ticker_history` | Last 10 ticker symbols, most recent first |
+| `startpage_ticker_lookup_default` | Default ticker lookup: `yahoo`, `finviz`, or `google` (default `yahoo`) |
+| `startpage_ticker_notes` | Personal notes from the Search modal Notes box |
 | `startpage_bg_color` | Background |
 | `startpage_text_color` | Primary text |
 | `startpage_card_color` | Card background |

@@ -360,6 +360,10 @@ function buildBackupPayload(options) {
             : 'snow',
         hemisphere: (typeof readHemisphere === 'function') ? readHemisphere() : 'northern',
         effectsTimeoutMinutes: (typeof getEffectsTimeoutMinutes === 'function') ? getEffectsTimeoutMinutes() : 5,
+        // Optional on older JSON files and Gists; missing values keep the saved setting.
+        tickerHistory: (typeof readTickerHistory === 'function') ? readTickerHistory() : [],
+        tickerLookupDefault: (typeof readDefaultTickerLookup === 'function') ? readDefaultTickerLookup() : 'yahoo',
+        tickerNotes: (typeof readTickerNotes === 'function') ? readTickerNotes() : '',
         github: {
             username: username,
             token: maskToken(token),
@@ -462,6 +466,9 @@ function applyBackupPayload(imported, options) {
         var timeoutMinutes = parseEffectsTimeoutMinutes(data.effectsTimeoutMinutes);
         if (timeoutMinutes != null) saveEffectsTimeoutMinutes(timeoutMinutes);
     }
+
+    // Ticker notes, Last 10, and default lookup are optional so older JSON files and Gists keep the saved values.
+    if (typeof applyTickerBackup === 'function') applyTickerBackup(data);
 
     if (data.github) {
         if (data.github.username) localStorage.setItem('github_username', data.github.username);
