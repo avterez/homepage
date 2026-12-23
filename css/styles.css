@@ -262,7 +262,7 @@ body{position:relative;z-index:0}
 .search-modal__ticker-history-chevron{display:block;width:0.9rem;height:0.9rem}
 .search-modal__ticker-history-toggle[aria-expanded="false"] .search-modal__ticker-history-chevron--up,
 .search-modal__ticker-history-toggle[aria-expanded="true"] .search-modal__ticker-history-chevron--down{display:none}
-.search-modal__ticker-history-list{display:flex;flex-direction:column;position:absolute;left:1rem;z-index:3;width:max-content;min-width:4rem;min-height:2.25rem;max-height:12.5rem;margin:0;padding:0.25rem 0;overflow-y:auto;border:1px solid var(--color-border);border-radius:0.75rem;background-color:var(--textbox-bg,#18181b);color:var(--text-color);font-size:0.9375rem;line-height:1.35;box-shadow:var(--app-elevation-2)}
+.search-modal__ticker-history-list{display:flex;flex-direction:column;position:absolute;right:1rem;left:auto;z-index:3;width:max-content;min-width:4rem;min-height:2.25rem;max-height:12.5rem;margin:0;padding:0.25rem 0;overflow-y:auto;border:1px solid var(--color-border);border-radius:0.75rem;background-color:var(--textbox-bg,#18181b);color:var(--text-color);font-size:0.9375rem;line-height:1.35;box-shadow:var(--app-elevation-2)}
 .search-modal__ticker-history-list[hidden]{display:none}
 .search-modal__ticker-history-option{display:block;width:100%;padding:0.3rem 2rem;border:0;background:transparent;color:inherit;text-align:left;white-space:nowrap;cursor:pointer}
 .search-modal__ticker-history-option:hover,.search-modal__ticker-history-option:focus{background-color:var(--textbox-hover-bg);color:var(--active-text-color,#ffffff);outline:none}

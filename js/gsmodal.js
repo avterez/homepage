@@ -56,7 +56,8 @@ function positionTickerHistoryList() {
     var panelRect = panel.getBoundingClientRect();
     var borderTop = panel.clientTop || 0;
     list.style.top = (titleRect.bottom - panelRect.top - borderTop) + 'px';
-    list.style.left = '1rem';
+    list.style.left = 'auto';
+    list.style.right = '1rem';
 }
 
 function setTickerHistoryExpanded(open) {

@@ -29,7 +29,7 @@ assert.ok(
 assert.ok(appSrc.includes('rememberTickerLookup(ticker)'), 'a ticker lookup records the symbol');
 assert.ok(gsmodalSrc.includes('positionTickerHistoryList'), 'opening Last 10 positions the listbox');
 const css = fs.readFileSync(path.join(__dirname, '..', 'css/styles.css'), 'utf8');
-assert.ok(css.includes('.search-modal__ticker-history-list{display:flex;flex-direction:column;position:absolute;left:1rem;'), 'the listbox is absolutely positioned 1rem from the Search modal left border');
+assert.ok(css.includes('.search-modal__ticker-history-list{display:flex;flex-direction:column;position:absolute;right:1rem;left:auto;'), 'the listbox is absolutely positioned 1rem from the Search modal right border');
 assert.ok(css.includes('width:max-content'), 'the listbox is only as wide as its content');
 assert.ok(css.includes('padding:0.3rem 2rem'), 'each ticker has 2rem spacing on both sides');
 
