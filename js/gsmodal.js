@@ -117,9 +117,29 @@ function applyTickerHistoryChoice(symbol) {
     }
 }
 
+function tickerHistoryClickKeepsListOpen(target) {
+    var toggle = document.getElementById('ticker-history-toggle');
+    var list = document.getElementById('ticker-history-list');
+    if (!target) return false;
+    if (toggle && (target === toggle || (typeof toggle.contains === 'function' && toggle.contains(target)))) return true;
+    if (list && (target === list || (typeof list.contains === 'function' && list.contains(target)))) return true;
+    if (typeof target.closest === 'function') {
+        if (target.closest('#ticker-history-toggle') || target.closest('#ticker-history-list')) return true;
+    }
+    return false;
+}
+
+function hideTickerHistoryOnSearchModalClick(event) {
+    var list = document.getElementById('ticker-history-list');
+    if (!list || list.hidden) return;
+    if (tickerHistoryClickKeepsListOpen(event && event.target)) return;
+    setTickerHistoryExpanded(false);
+}
+
 function bindTickerHistory() {
     var toggle = document.getElementById('ticker-history-toggle');
     var list = document.getElementById('ticker-history-list');
+    var modal = document.getElementById('search-modal');
     if (toggle && toggle.getAttribute('data-history-bound') !== '1') {
         toggle.setAttribute('data-history-bound', '1');
         toggle.addEventListener('click', function (event) {
@@ -129,6 +149,10 @@ function bindTickerHistory() {
     }
     if (list && list.getAttribute('data-history-bound') !== '1') {
         list.setAttribute('data-history-bound', '1');
+    }
+    if (modal && modal.getAttribute && modal.getAttribute('data-history-dismiss-bound') !== '1') {
+        modal.setAttribute('data-history-dismiss-bound', '1');
+        modal.addEventListener('click', hideTickerHistoryOnSearchModalClick, true);
     }
     if (typeof window !== 'undefined' && window.addEventListener && window.__tickerHistoryResizeBound !== '1') {
         window.__tickerHistoryResizeBound = '1';

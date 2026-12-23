@@ -160,6 +160,19 @@ assert.strictEqual(removable.elements['ticker-lookup-input'].value, '', 'removin
 assert.strictEqual(removable.elements['ticker-history-list'].hidden, false, 'removing a ticker leaves the listbox open');
 assert.ok(!removable.context.launched, 'removing a ticker does not run a lookup');
 
+const dismissed = loadHistory(['MSFT', 'AAPL']);
+dismissed.context.openSearchModal();
+dismissed.context.setTickerHistoryExpanded(true);
+assert.strictEqual(dismissed.elements['ticker-history-list'].hidden, false);
+dismissed.elements['search-modal'].dispatch('click', { target: dismissed.elements['ticker-history-list'] });
+assert.strictEqual(dismissed.elements['ticker-history-list'].hidden, false, 'clicking the Last 10 list leaves it open');
+dismissed.elements['search-modal'].dispatch('click', { target: dismissed.elements['ticker-history-toggle'] });
+assert.strictEqual(dismissed.elements['ticker-history-list'].hidden, false, 'clicking Last 10 does not dismiss through the modal handler');
+dismissed.elements['search-modal'].dispatch('click', { target: dismissed.elements['search-modal-input'] });
+assert.strictEqual(dismissed.elements['ticker-history-list'].hidden, true, 'clicking elsewhere on the Search modal hides the Last 10 list');
+assert.strictEqual(dismissed.elements['ticker-history-toggle'].getAttribute('aria-expanded'), 'false');
+assert.strictEqual(dismissed.elements['ticker-lookup-input'].value, '', 'dismissing the list does not fill the ticker field');
+
 loaded.context.rememberTickerLookup('');
 assert.strictEqual(JSON.parse(loaded.store.startpage_ticker_history).length, 10, 'a blank ticker is not stored');
 
