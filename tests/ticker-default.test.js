@@ -21,7 +21,8 @@ const searchHtml = html.slice(searchStart, searchEnd);
 const googleAt = searchHtml.indexOf('aria-label="Google Financial"');
 const gearAt = searchHtml.indexOf('id="ticker-default-gear"');
 assert.ok(googleAt !== -1 && gearAt > googleAt, 'the gear sits to the right of the Google button');
-assert.ok(searchHtml.includes('fa-cog'), 'the gear button uses a gearbox icon');
+assert.ok(searchHtml.includes('id="ticker-default-gear"') && searchHtml.includes('class="icon-settings"'), 'the gear button uses the Lucide settings gear');
+assert.ok(!searchHtml.slice(searchHtml.indexOf('id="ticker-default-gear"'), searchHtml.indexOf('id="ticker-history-list"')).includes('fa-cog'), 'the gear button does not use the Font Awesome cog');
 assert.ok(css.includes('grid-template-columns:repeat(3,minmax(0,1fr)) max-content'), 'the gear stays to the right of the three finance buttons');
 
 const modalHtml = html.slice(searchEnd, html.indexOf('<div id="color-theme-modal"'));
