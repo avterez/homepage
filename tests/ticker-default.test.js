@@ -28,6 +28,7 @@ assert.ok(searchHtml.indexOf('aria-label="Google Financial"') < searchHtml.index
 
 const modalHtml = html.slice(searchEnd, html.indexOf('<div id="color-theme-modal"'));
 assert.ok(modalHtml.includes('Default Ticker Lookup:'), 'the modal asks Default Ticker Lookup:');
+assert.ok(modalHtml.includes('id="ticker-default-modal-title"') && modalHtml.includes('ui-modal__title-icon icon-settings'), 'the Default Ticker Lookup title starts with the Lucide gear');
 assert.ok(modalHtml.includes('id="ticker-default-yahoo"') && modalHtml.includes('>Yahoo<'), 'Yahoo is a radio option');
 assert.ok(modalHtml.includes('id="ticker-default-finviz"') && modalHtml.includes('>Finviz<'), 'Finviz is a radio option');
 assert.ok(modalHtml.includes('id="ticker-default-google"') && modalHtml.includes('>Google<'), 'Google is a radio option');
