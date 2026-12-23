@@ -278,7 +278,7 @@ body{position:relative;z-index:0}
 .search-modal__ticker-history-option:hover,.search-modal__ticker-history-option:focus-within{background-color:var(--textbox-hover-bg);color:var(--active-text-color,#ffffff)}
 .search-modal__ticker-history-choice{margin:0;padding:0;border:0;background:transparent;color:inherit;font:inherit;text-align:left;white-space:nowrap;cursor:pointer}
 .search-modal__ticker-history-remove{margin:0 0 0 1.25rem;padding:0;border:0;background:transparent;color:var(--color-muted);cursor:pointer;flex-shrink:0}
-.search-modal__ticker-history-remove i{font-size:1.25rem;line-height:1.75rem}
+.search-modal__ticker-history-remove i{font-size:1rem;line-height:1.4rem}
 .search-modal__ticker-history-remove:hover,.search-modal__ticker-history-remove:hover i{color:var(--active-text-color,#ffffff)}
 .search-modal__ticker-history-choice:focus,.search-modal__ticker-history-remove:focus{outline:none}
 

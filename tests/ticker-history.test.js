@@ -134,7 +134,8 @@ assert.strictEqual(historyChoice(loaded.elements['ticker-history-list'], 0).text
 assert.strictEqual(loaded.elements['ticker-history-list'].children[0].getAttribute('data-ticker'), 'T11');
 assert.strictEqual(historyRemove(loaded.elements['ticker-history-list'], 0).children[0].className, 'fa-solid fa-times', 'each ticker remove control uses the same x as the close button');
 assert.ok(css.includes('.search-modal__ticker-history-remove{margin:0 0 0 1.25rem;padding:0;border:0;background:transparent;color:var(--color-muted)'), 'the remove x uses the close button color');
-assert.ok(css.includes('.search-modal__ticker-history-remove i{font-size:1.25rem;line-height:1.75rem}'), 'the remove x uses the close button icon size');
+assert.ok(css.includes('.search-modal__ticker-history-remove i{font-size:1rem;line-height:1.4rem}'), 'the Last 10 remove x is 1rem');
+assert.ok(css.includes('.ui-modal__close i,.attribution-modal__icon,.sync-modal__icon i{font-size:1.25rem;line-height:1.75rem}'), 'the modal close x stays 1.25rem');
 
 historyChoice(loaded.elements['ticker-history-list'], 0).click();
 assert.strictEqual(loaded.elements['ticker-lookup-input'].value, 'T11');
