@@ -110,6 +110,7 @@ function openSearchModal() {
 
     openUiModal('search-modal');
     bindTickerHistory();
+    bindTickerDefaultLookup();
     setTickerHistoryExpanded(false);
 
     input.value = '';
@@ -120,8 +121,79 @@ function openSearchModal() {
     }, 50);
 }
 
+var TICKER_DEFAULT_KEY = 'startpage_ticker_lookup_default';
+var TICKER_DEFAULT_CHOICES = ['yahoo', 'finviz', 'google'];
+
+function normalizeTickerDefault(value) {
+    var choice = String(value || '').trim().toLowerCase();
+    return TICKER_DEFAULT_CHOICES.indexOf(choice) === -1 ? 'yahoo' : choice;
+}
+
+function readDefaultTickerLookup() {
+    try {
+        return normalizeTickerDefault(localStorage.getItem(TICKER_DEFAULT_KEY));
+    } catch (e) {
+        return 'yahoo';
+    }
+}
+
+function saveDefaultTickerLookup(value) {
+    var choice = normalizeTickerDefault(value);
+    try {
+        localStorage.setItem(TICKER_DEFAULT_KEY, choice);
+    } catch (e) { /* ignore quota / private mode */ }
+    return choice;
+}
+
+function syncTickerDefaultRadios() {
+    if (typeof document.querySelectorAll !== 'function') return;
+    var choice = readDefaultTickerLookup();
+    var radios = document.querySelectorAll('input[name="ticker-default-lookup"]');
+    for (var i = 0; i < radios.length; i++) {
+        radios[i].checked = radios[i].value === choice;
+    }
+}
+
+function openTickerDefaultModal() {
+    setTickerHistoryExpanded(false);
+    syncTickerDefaultRadios();
+    openUiModal('ticker-default-modal');
+    var selected = document.getElementById('ticker-default-' + readDefaultTickerLookup());
+    if (selected && typeof selected.focus === 'function') selected.focus();
+}
+
+function closeTickerDefaultModal() {
+    closeUiModal('ticker-default-modal');
+    var gear = document.getElementById('ticker-default-gear');
+    if (gear && typeof gear.focus === 'function') gear.focus();
+}
+
+function bindTickerDefaultLookup() {
+    var gear = document.getElementById('ticker-default-gear');
+    if (gear && gear.getAttribute && gear.getAttribute('data-default-bound') !== '1') {
+        gear.setAttribute('data-default-bound', '1');
+        gear.addEventListener('click', function (event) {
+            event.preventDefault();
+            openTickerDefaultModal();
+        });
+    }
+    if (typeof document.querySelectorAll !== 'function') return;
+    var radios = document.querySelectorAll('input[name="ticker-default-lookup"]');
+    for (var i = 0; i < radios.length; i++) {
+        var radio = radios[i];
+        if (!radio || radio.getAttribute('data-default-bound') === '1') continue;
+        radio.setAttribute('data-default-bound', '1');
+        radio.addEventListener('change', function (event) {
+            var target = event && event.target ? event.target : this;
+            if (target && target.checked) saveDefaultTickerLookup(target.value);
+        });
+    }
+    syncTickerDefaultRadios();
+}
+
 function closeSearchModal() {
     setTickerHistoryExpanded(false);
+    closeUiModal('ticker-default-modal');
     closeUiModal('search-modal');
     restoreLinkSearchFocus();
 }

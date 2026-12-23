@@ -36,7 +36,7 @@ const searchOpen = html.slice(
 );
 assert.ok(!/onclick\s*=/.test(searchOpen), 'clicking off the search modal does not close it');
 const searchStart = html.indexOf('<div id="search-modal"');
-const searchEnd = html.indexOf('<div id="color-theme-modal"');
+const searchEnd = html.indexOf('<div id="ticker-default-modal"');
 const searchHtml = html.slice(searchStart, searchEnd);
 assert.ok(searchHtml.includes('class="ui-modal__header"'), 'the search modal has a header');
 assert.ok(
