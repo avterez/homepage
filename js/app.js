@@ -325,6 +325,7 @@ function setupSearchModalForm() {
         var input = document.getElementById('ticker-lookup-input');
         var ticker = normalizeFinanceTicker(input ? input.value : '');
         if (!ticker) return;
+        if (typeof rememberTickerLookup === 'function') rememberTickerLookup(ticker);
         var which = (e.submitter && e.submitter.value) || 'yahoo';
         var url = yahooFinanceUrl(ticker);
         if (which === 'finviz') url = finvizUrl(ticker);
@@ -1908,6 +1909,7 @@ function initializeApp() {
     setupLinkKeyboardNavigation();
     setupBackupDropdownAutoHide();
     setupSearchModalForm();
+    if (typeof bindTickerHistory === 'function') bindTickerHistory();
     setupAppKeyboardShortcuts();
     updateListControlsLayout();
 

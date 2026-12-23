@@ -56,6 +56,13 @@ assert.ok(!searchHtml.includes('id="finviz-title"') && !searchHtml.includes('id=
 assert.ok(!searchHtml.includes('Google Financial Search') && !searchHtml.includes('id="google-stock-input"'), 'the Google Financial header and textbox are gone');
 assert.ok(!searchHtml.includes('id="yahoo-finance-input"') && !searchHtml.includes('Yahoo Finance'), 'the Yahoo Finance field is replaced by Ticker Lookup');
 assert.ok(searchHtml.includes('id="ticker-lookup-title"') && searchHtml.includes('>Ticker Lookup<'), 'Ticker Lookup replaces the finance sections');
+assert.ok(searchHtml.includes('id="ticker-history-toggle"') && searchHtml.includes('>Last 10<'), 'Last 10 sits on the Ticker Lookup row');
+assert.ok(searchHtml.includes('id="ticker-history-list"') && searchHtml.includes('aria-label="Last 10 ticker symbols"'), 'the Last 10 listbox is in the Search modal');
+assert.ok(
+    searchHtml.indexOf('>Ticker Lookup<') < searchHtml.indexOf('>Last 10<') &&
+    searchHtml.indexOf('>Last 10<') < searchHtml.indexOf('id="ticker-history-list"'),
+    'Last 10 is to the right of Ticker Lookup and the listbox follows the title'
+);
 const tickerForm = searchHtml.slice(searchHtml.indexOf('id="ticker-lookup-form"'), searchHtml.indexOf('search-modal__footer'));
 assert.ok(tickerForm.includes('id="ticker-lookup-input"'), 'the ticker field sits in the ticker form');
 assert.ok(tickerForm.includes('value="yahoo"') && tickerForm.includes('>Yahoo<'), 'Yahoo submits the ticker form');
