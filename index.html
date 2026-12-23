@@ -3,7 +3,7 @@
 	<head>
 		<meta charset="UTF-8">
 		<!-- AI: The Debug screen shows this pull request number. When a new PR starts, update content below to that PR number. -->
-		<meta name="homepage-pr" content="116">
+		<meta name="homepage-pr" content="117">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<script>
 		(function () {
@@ -43,10 +43,10 @@
 		<link rel="apple-touch-icon" href="icons/icon-192.png">
 
 		<!-- Preload fonts + CSS -->
-		<link rel="preload" href="css/lucide/lucide.woff2?v=pr75-settings-icons" as="font" type="font/woff2" crossorigin>
+		<link rel="preload" href="css/lucide/lucide.woff2?v=pr117-notebook-pen" as="font" type="font/woff2" crossorigin>
 		<link rel="preload" href="css/fontawesome/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
 		<link rel="preload" href="css/fontawesome/webfonts/fa-regular-400.woff2" as="font" type="font/woff2" crossorigin>
-		<link rel="preload" href="css/styles.css?v=pr116-stale" as="style">
+		<link rel="preload" href="css/styles.css?v=pr117-notes-top" as="style">
 
 		<!-- Critical CSS (FOUC / first paint) -->
 		<style>
@@ -74,8 +74,8 @@
 		</style>
 
 		<!-- Main CSS (blocking; avoid FOUC) -->
-		<link rel="stylesheet" href="css/styles.css?v=pr116-stale">
-		<link rel="stylesheet" href="css/lucide/lucide.css?v=pr75-settings-icons">
+		<link rel="stylesheet" href="css/styles.css?v=pr117-notes-top">
+		<link rel="stylesheet" href="css/lucide/lucide.css?v=pr117-notebook-pen">
 
 		<!-- FA subset async (~1.8KB vs full) -->
 		<link rel="preload" href="css/fontawesome-subset.min.css?v=pr63-tally" as="style" onload="this.onload=null;this.rel='stylesheet'">
@@ -415,9 +415,22 @@
 					</section>
 
 					<section class="search-modal__section" aria-labelledby="ticker-lookup-title">
-						<h4 id="ticker-lookup-title" class="search-modal__section-title">
+						<h4 id="ticker-lookup-title" class="search-modal__section-title search-modal__section-title--ticker">
 							<span class="search-modal__section-mark" aria-hidden="true"><i class="icon-chart-spline"></i></span>
 							<span>Ticker Lookup</span>
+							<button type="button" id="ticker-history-toggle"
+								class="search-modal__ticker-history-toggle"
+								aria-expanded="false"
+								aria-controls="ticker-history-list"
+								title="Show last 10 tickers">
+								<span>Last 10</span>
+								<svg class="search-modal__ticker-history-chevron search-modal__ticker-history-chevron--down" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+									<path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+								</svg>
+								<svg class="search-modal__ticker-history-chevron search-modal__ticker-history-chevron--up" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+									<path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+								</svg>
+							</button>
 						</h4>
 						<form id="ticker-lookup-form" class="search-modal__form">
 							<div class="search-modal__field">
@@ -442,15 +455,97 @@
 								<button type="submit" class="search-modal__submit ui-modal__btn" value="yahoo" aria-label="Yahoo">Yahoo</button>
 								<button type="submit" class="search-modal__submit ui-modal__btn" value="finviz" aria-label="Finviz">Finviz</button>
 								<button type="submit" class="search-modal__submit ui-modal__btn" value="google" aria-label="Google Financial">Google</button>
+								<button type="button" id="ticker-notes-button"
+									class="search-modal__ticker-gear"
+									aria-label="Notes"
+									title="Notes">
+									<i class="icon-notebook-pen" aria-hidden="true"></i>
+								</button>
+								<button type="button" id="ticker-default-gear"
+									class="search-modal__ticker-gear"
+									aria-label="Default Ticker Lookup"
+									title="Default Ticker Lookup">
+									<i class="icon-settings" aria-hidden="true"></i>
+								</button>
 							</div>
 						</form>
 					</section>
 				</div>
 				</div>
 
+				<div id="ticker-history-list"
+					class="search-modal__ticker-history-list"
+					role="listbox"
+					hidden
+					aria-label="Last 10 ticker symbols"></div>
+
 				<div class="search-modal__footer ui-modal__footer">
 					<button type="button" onclick="closeSearchModal()"
 						class="search-modal__footer-close ui-modal__btn ui-modal__btn--block ui-modal__btn--bordered">
+						Close
+					</button>
+				</div>
+			</div>
+		</div>
+
+		<!-- Default ticker lookup. Opened from the Search modal gear. -->
+		<div id="ticker-default-modal"
+			class="ui-modal ui-modal--topmost ticker-default-modal"
+			role="dialog" aria-modal="true" aria-labelledby="ticker-default-modal-title">
+			<div onclick="event.stopImmediatePropagation()"
+				class="ui-modal__panel ticker-default-modal__panel modal">
+				<div class="ui-modal__header">
+					<h3 id="ticker-default-modal-title" class="ui-modal__title"><i class="ui-modal__title-icon icon-settings" aria-hidden="true"></i>Default Ticker Lookup:</h3>
+					<button type="button" onclick="closeTickerDefaultModal()" class="ui-modal__close" aria-label="Close">
+						<i class="fa-solid fa-times"></i>
+					</button>
+				</div>
+				<div class="ticker-default-modal__body">
+					<div class="ticker-default-modal__options" role="radiogroup" aria-labelledby="ticker-default-modal-title">
+						<label class="settings-modal__check-row">
+							<input type="radio" name="ticker-default-lookup" id="ticker-default-yahoo" value="yahoo"
+								class="settings-modal__radio" checked>
+							<span class="settings-modal__check-label">Yahoo</span>
+						</label>
+						<label class="settings-modal__check-row">
+							<input type="radio" name="ticker-default-lookup" id="ticker-default-finviz" value="finviz"
+								class="settings-modal__radio">
+							<span class="settings-modal__check-label">Finviz</span>
+						</label>
+						<label class="settings-modal__check-row">
+							<input type="radio" name="ticker-default-lookup" id="ticker-default-google" value="google"
+								class="settings-modal__radio">
+							<span class="settings-modal__check-label">Google</span>
+						</label>
+					</div>
+				</div>
+				<div class="ticker-default-modal__footer ui-modal__footer">
+					<button type="button" onclick="closeTickerDefaultModal()"
+						class="ticker-default-modal__footer-close ui-modal__btn ui-modal__btn--block ui-modal__btn--bordered">
+						Close
+					</button>
+				</div>
+			</div>
+		</div>
+
+		<!-- Ticker notes. Opened from the Search modal notebook button. -->
+		<div id="ticker-notes-modal"
+			class="ui-modal ui-modal--top ui-modal--topmost ticker-notes-modal"
+			role="dialog" aria-modal="true" aria-labelledby="ticker-notes-modal-title">
+			<div onclick="event.stopImmediatePropagation()"
+				class="ui-modal__panel ticker-notes-modal__panel modal">
+				<div class="ui-modal__header">
+					<h3 id="ticker-notes-modal-title" class="ui-modal__title"><i class="ui-modal__title-icon icon-notebook-pen" aria-hidden="true"></i>Notes:</h3>
+					<button type="button" onclick="closeTickerNotesModal()" class="ui-modal__close" aria-label="Close">
+						<i class="fa-solid fa-times"></i>
+					</button>
+				</div>
+				<div class="ticker-notes-modal__body">
+					<textarea id="ticker-notes-input" class="ticker-notes-modal__input" aria-label="Notes"></textarea>
+				</div>
+				<div class="ticker-notes-modal__footer ui-modal__footer">
+					<button type="button" onclick="closeTickerNotesModal()"
+						class="ticker-notes-modal__footer-close ui-modal__btn ui-modal__btn--block ui-modal__btn--bordered">
 						Close
 					</button>
 				</div>
@@ -1849,17 +1944,17 @@
 		</div>
 
 		<!-- Defer JS (tag order = execute order) -->
-		<script defer src="js/config.js?v=pr105-founders-modal"></script>
+		<script defer src="js/config.js?v=pr117-ticker-notes"></script>
 		<script defer src="js/state.js?v=pr87-timeout"></script>
-		<script defer src="js/storage.js?v=pr87-timeout"></script>
+		<script defer src="js/storage.js?v=pr117-ticker-backup"></script>
 		<script defer src="js/github.js?v=pr116-stale"></script>
 		<script defer src="js/render.js?v=pr116-stale"></script>
 		<script defer src="js/quotes.js"></script>
 		<script defer src="js/addeditlink.js?v=pr116-stale"></script>
 		<script defer src="js/settingsmodal.js?v=pr111-file-url"></script>
-		<script defer src="js/gsmodal.js?v=pr115-search"></script>
+		<script defer src="js/gsmodal.js?v=pr117-ticker-backup"></script>
 		<script defer src="js/founders.js?v=pr107-founders-day"></script>
-		<script defer src="js/app.js?v=pr116-stale"></script>
+		<script defer src="js/app.js?v=pr117-ticker-notes"></script>
 		<script defer src="js/script.js"></script>
 	</body>
 </html>

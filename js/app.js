@@ -325,12 +325,32 @@ function setupSearchModalForm() {
         var input = document.getElementById('ticker-lookup-input');
         var ticker = normalizeFinanceTicker(input ? input.value : '');
         if (!ticker) return;
-        var which = (e.submitter && e.submitter.value) || 'yahoo';
-        var url = yahooFinanceUrl(ticker);
-        if (which === 'finviz') url = finvizUrl(ticker);
-        else if (which === 'google') url = googleStockUrl(ticker);
-        openExternalUrl(url);
+        if (typeof rememberTickerLookup === 'function') rememberTickerLookup(ticker);
+        var which = (e.submitter && e.submitter.value) || (typeof readDefaultTickerLookup === 'function' ? readDefaultTickerLookup() : 'yahoo');
+        launchTickerLookup(which);
     });
+    var tickerInput = document.getElementById('ticker-lookup-input');
+    if (tickerInput && tickerInput.dataset.enterBound !== '1') {
+        tickerInput.dataset.enterBound = '1';
+        tickerInput.addEventListener('keydown', function (e) {
+            if (e.key !== 'Enter') return;
+            e.preventDefault();
+            launchTickerLookup(typeof readDefaultTickerLookup === 'function' ? readDefaultTickerLookup() : 'yahoo');
+        });
+    }
+    if (typeof bindTickerDefaultLookup === 'function') bindTickerDefaultLookup();
+}
+
+function launchTickerLookup(which) {
+    var input = document.getElementById('ticker-lookup-input');
+    var ticker = normalizeFinanceTicker(input ? input.value : '');
+    if (!ticker) return;
+    if (typeof rememberTickerLookup === 'function') rememberTickerLookup(ticker);
+    var choice = which === 'finviz' || which === 'google' ? which : 'yahoo';
+    var url = yahooFinanceUrl(ticker);
+    if (choice === 'finviz') url = finvizUrl(ticker);
+    else if (choice === 'google') url = googleStockUrl(ticker);
+    openExternalUrl(url);
 }
 
 /** Lazy-load js/debug.js the first time Debug is opened. */
@@ -419,6 +439,8 @@ function setupAppKeyboardShortcuts() {
         'about-modal': closeAboutModal,
         'hemisphere-modal': closeHemisphereModal,
         'other-options-modal': closeOtherOptionsModal,
+        'ticker-notes-modal': closeTickerNotesModal,
+        'ticker-default-modal': closeTickerDefaultModal,
         'reset-confirm-modal': cancelResetConfirm,
         'sync-modal': closeSyncModal,
         'sync-instructions-modal': closeSyncInstructionsModal,
@@ -1908,6 +1930,8 @@ function initializeApp() {
     setupLinkKeyboardNavigation();
     setupBackupDropdownAutoHide();
     setupSearchModalForm();
+    if (typeof bindTickerHistory === 'function') bindTickerHistory();
+    if (typeof bindTickerDefaultLookup === 'function') bindTickerDefaultLookup();
     setupAppKeyboardShortcuts();
     updateListControlsLayout();
 

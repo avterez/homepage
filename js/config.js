@@ -7,6 +7,8 @@ var UI_MODAL_IDS = [
     'about-modal',
     'hemisphere-modal',
     'other-options-modal',
+    'ticker-notes-modal',
+    'ticker-default-modal',
     'search-modal',
     'gists-list-modal',
     'color-theme-modal',

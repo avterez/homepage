@@ -39,9 +39,9 @@ function assertFdateFields(source, label) {
 }
 
 assertFdateFields(modalHtml, 'index.html');
-assert.ok(html.includes('name="homepage-pr" content="116"'), 'debug PR meta should be 116');
+assert.ok(html.includes('name="homepage-pr" content="117"'), 'debug PR meta should be 117');
+assert.ok(!html.includes('name="homepage-pr" content="116"'), 'debug PR meta should not stay on 116');
 assert.ok(!html.includes('name="homepage-pr" content="115"'), 'debug PR meta should not stay on 115');
-assert.ok(!html.includes('name="homepage-pr" content="114"'), 'debug PR meta should not stay on 114');
 const settingsAt = html.indexOf('id="settings-modal"');
 const settingsEnd = html.indexOf('id="search-modal"', settingsAt);
 const settingsHtml = html.slice(settingsAt, settingsEnd);
