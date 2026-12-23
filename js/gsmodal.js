@@ -171,6 +171,7 @@ function openSearchModal() {
     openUiModal('search-modal');
     bindTickerHistory();
     bindTickerDefaultLookup();
+    bindTickerNotes();
     setTickerHistoryExpanded(false);
 
     input.value = '';
@@ -251,8 +252,59 @@ function bindTickerDefaultLookup() {
     syncTickerDefaultRadios();
 }
 
+var TICKER_NOTES_KEY = 'startpage_ticker_notes';
+
+function readTickerNotes() {
+    try {
+        return localStorage.getItem(TICKER_NOTES_KEY) || '';
+    } catch (e) {
+        return '';
+    }
+}
+
+function saveTickerNotes(value) {
+    try {
+        localStorage.setItem(TICKER_NOTES_KEY, String(value || ''));
+    } catch (e) { /* ignore quota / private mode */ }
+}
+
+function openTickerNotesModal() {
+    setTickerHistoryExpanded(false);
+    var input = document.getElementById('ticker-notes-input');
+    if (input) input.value = readTickerNotes();
+    openUiModal('ticker-notes-modal');
+    if (input && typeof input.focus === 'function') input.focus();
+}
+
+function closeTickerNotesModal() {
+    var input = document.getElementById('ticker-notes-input');
+    if (input) saveTickerNotes(input.value);
+    closeUiModal('ticker-notes-modal');
+    var button = document.getElementById('ticker-notes-button');
+    if (button && typeof button.focus === 'function') button.focus();
+}
+
+function bindTickerNotes() {
+    var button = document.getElementById('ticker-notes-button');
+    var input = document.getElementById('ticker-notes-input');
+    if (button && button.getAttribute && button.getAttribute('data-notes-bound') !== '1') {
+        button.setAttribute('data-notes-bound', '1');
+        button.addEventListener('click', function (event) {
+            event.preventDefault();
+            openTickerNotesModal();
+        });
+    }
+    if (input && input.getAttribute && input.getAttribute('data-notes-bound') !== '1') {
+        input.setAttribute('data-notes-bound', '1');
+        input.addEventListener('input', function () {
+            saveTickerNotes(input.value);
+        });
+    }
+}
+
 function closeSearchModal() {
     setTickerHistoryExpanded(false);
+    closeUiModal('ticker-notes-modal');
     closeUiModal('ticker-default-modal');
     closeUiModal('search-modal');
     restoreLinkSearchFocus();

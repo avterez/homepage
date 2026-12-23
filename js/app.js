@@ -439,6 +439,7 @@ function setupAppKeyboardShortcuts() {
         'about-modal': closeAboutModal,
         'hemisphere-modal': closeHemisphereModal,
         'other-options-modal': closeOtherOptionsModal,
+        'ticker-notes-modal': closeTickerNotesModal,
         'ticker-default-modal': closeTickerDefaultModal,
         'reset-confirm-modal': cancelResetConfirm,
         'sync-modal': closeSyncModal,

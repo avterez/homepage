@@ -23,7 +23,8 @@ const gearAt = searchHtml.indexOf('id="ticker-default-gear"');
 assert.ok(googleAt !== -1 && gearAt > googleAt, 'the gear sits to the right of the Google button');
 assert.ok(searchHtml.includes('id="ticker-default-gear"') && searchHtml.includes('class="icon-settings"'), 'the gear button uses the Lucide settings gear');
 assert.ok(!searchHtml.slice(searchHtml.indexOf('id="ticker-default-gear"'), searchHtml.indexOf('id="ticker-history-list"')).includes('fa-cog'), 'the gear button does not use the Font Awesome cog');
-assert.ok(css.includes('grid-template-columns:repeat(3,minmax(0,1fr)) max-content'), 'the gear stays to the right of the three finance buttons');
+assert.ok(css.includes('grid-template-columns:repeat(3,minmax(0,1fr)) max-content max-content'), 'the notes button and gear stay to the right of the three finance buttons');
+assert.ok(searchHtml.indexOf('aria-label="Google Financial"') < searchHtml.indexOf('id="ticker-notes-button"') && searchHtml.indexOf('id="ticker-notes-button"') < searchHtml.indexOf('id="ticker-default-gear"'), 'the notes button sits between Google and the gear');
 
 const modalHtml = html.slice(searchEnd, html.indexOf('<div id="color-theme-modal"'));
 assert.ok(modalHtml.includes('Default Ticker Lookup:'), 'the modal asks Default Ticker Lookup:');

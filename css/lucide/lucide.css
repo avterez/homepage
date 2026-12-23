@@ -1,10 +1,10 @@
-/* Self-hosted Lucide icon font (ISC). Glyphs in use: circle-dollar-sign, chart-spline, tag, info, palette, rocket, trash, settings, type-outline, eye, eye-off, copy, check, tablet-smartphone, user-pen, a-large-small. */
+/* Self-hosted Lucide icon font (ISC). Glyphs in use: circle-dollar-sign, chart-spline, tag, info, palette, rocket, trash, settings, type-outline, eye, eye-off, copy, check, tablet-smartphone, user-pen, a-large-small, notebook-pen. */
 @font-face {
   font-family: "lucide";
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("lucide.woff2?v=pr75-settings-icons") format("woff2");
+  src: url("lucide.woff2?v=pr117-notebook-pen") format("woff2");
 }
 
 .icon-circle-dollar-sign,
@@ -22,7 +22,8 @@
 .icon-check,
 .icon-tablet-smartphone,
 .icon-user-pen,
-.icon-a-large-small {
+.icon-a-large-small,
+.icon-notebook-pen {
   font-family: "lucide";
   font-style: normal;
   font-weight: 400;
@@ -49,3 +50,4 @@
 .icon-tablet-smartphone::before { content: "\e50a"; }
 .icon-user-pen::before { content: "\e5fc"; }
 .icon-a-large-small::before { content: "\e587"; }
+.icon-notebook-pen::before { content: "\e596"; }

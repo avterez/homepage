@@ -43,10 +43,10 @@
 		<link rel="apple-touch-icon" href="icons/icon-192.png">
 
 		<!-- Preload fonts + CSS -->
-		<link rel="preload" href="css/lucide/lucide.woff2?v=pr75-settings-icons" as="font" type="font/woff2" crossorigin>
+		<link rel="preload" href="css/lucide/lucide.woff2?v=pr117-notebook-pen" as="font" type="font/woff2" crossorigin>
 		<link rel="preload" href="css/fontawesome/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
 		<link rel="preload" href="css/fontawesome/webfonts/fa-regular-400.woff2" as="font" type="font/woff2" crossorigin>
-		<link rel="preload" href="css/styles.css?v=pr117-ticker-default-1rem" as="style">
+		<link rel="preload" href="css/styles.css?v=pr117-ticker-notes" as="style">
 
 		<!-- Critical CSS (FOUC / first paint) -->
 		<style>
@@ -74,8 +74,8 @@
 		</style>
 
 		<!-- Main CSS (blocking; avoid FOUC) -->
-		<link rel="stylesheet" href="css/styles.css?v=pr117-ticker-default-1rem">
-		<link rel="stylesheet" href="css/lucide/lucide.css?v=pr75-settings-icons">
+		<link rel="stylesheet" href="css/styles.css?v=pr117-ticker-notes">
+		<link rel="stylesheet" href="css/lucide/lucide.css?v=pr117-notebook-pen">
 
 		<!-- FA subset async (~1.8KB vs full) -->
 		<link rel="preload" href="css/fontawesome-subset.min.css?v=pr63-tally" as="style" onload="this.onload=null;this.rel='stylesheet'">
@@ -455,6 +455,12 @@
 								<button type="submit" class="search-modal__submit ui-modal__btn" value="yahoo" aria-label="Yahoo">Yahoo</button>
 								<button type="submit" class="search-modal__submit ui-modal__btn" value="finviz" aria-label="Finviz">Finviz</button>
 								<button type="submit" class="search-modal__submit ui-modal__btn" value="google" aria-label="Google Financial">Google</button>
+								<button type="button" id="ticker-notes-button"
+									class="search-modal__ticker-gear"
+									aria-label="Notes"
+									title="Notes">
+									<i class="icon-notebook-pen" aria-hidden="true"></i>
+								</button>
 								<button type="button" id="ticker-default-gear"
 									class="search-modal__ticker-gear"
 									aria-label="Default Ticker Lookup"
@@ -516,6 +522,30 @@
 				<div class="ticker-default-modal__footer ui-modal__footer">
 					<button type="button" onclick="closeTickerDefaultModal()"
 						class="ticker-default-modal__footer-close ui-modal__btn ui-modal__btn--block ui-modal__btn--bordered">
+						Close
+					</button>
+				</div>
+			</div>
+		</div>
+
+		<!-- Ticker notes. Opened from the Search modal notebook button. -->
+		<div id="ticker-notes-modal"
+			class="ui-modal ui-modal--topmost ticker-notes-modal"
+			role="dialog" aria-modal="true" aria-labelledby="ticker-notes-modal-title">
+			<div onclick="event.stopImmediatePropagation()"
+				class="ui-modal__panel ticker-notes-modal__panel modal">
+				<div class="ui-modal__header">
+					<h3 id="ticker-notes-modal-title" class="ui-modal__title"><i class="ui-modal__title-icon icon-notebook-pen" aria-hidden="true"></i>Notes:</h3>
+					<button type="button" onclick="closeTickerNotesModal()" class="ui-modal__close" aria-label="Close">
+						<i class="fa-solid fa-times"></i>
+					</button>
+				</div>
+				<div class="ticker-notes-modal__body">
+					<textarea id="ticker-notes-input" class="ticker-notes-modal__input" aria-label="Notes"></textarea>
+				</div>
+				<div class="ticker-notes-modal__footer ui-modal__footer">
+					<button type="button" onclick="closeTickerNotesModal()"
+						class="ticker-notes-modal__footer-close ui-modal__btn ui-modal__btn--block ui-modal__btn--bordered">
 						Close
 					</button>
 				</div>
@@ -1914,7 +1944,7 @@
 		</div>
 
 		<!-- Defer JS (tag order = execute order) -->
-		<script defer src="js/config.js?v=pr117-ticker-default"></script>
+		<script defer src="js/config.js?v=pr117-ticker-notes"></script>
 		<script defer src="js/state.js?v=pr87-timeout"></script>
 		<script defer src="js/storage.js?v=pr87-timeout"></script>
 		<script defer src="js/github.js?v=pr116-stale"></script>
@@ -1922,9 +1952,9 @@
 		<script defer src="js/quotes.js"></script>
 		<script defer src="js/addeditlink.js?v=pr116-stale"></script>
 		<script defer src="js/settingsmodal.js?v=pr111-file-url"></script>
-		<script defer src="js/gsmodal.js?v=pr117-last-10-dismiss"></script>
+		<script defer src="js/gsmodal.js?v=pr117-ticker-notes"></script>
 		<script defer src="js/founders.js?v=pr107-founders-day"></script>
-		<script defer src="js/app.js?v=pr117-ticker-default"></script>
+		<script defer src="js/app.js?v=pr117-ticker-notes"></script>
 		<script defer src="js/script.js"></script>
 	</body>
 </html>
