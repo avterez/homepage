@@ -33,7 +33,7 @@ assert.ok(modalHtml.includes('id="ticker-default-google"') && modalHtml.includes
 assert.ok(/id="ticker-default-yahoo"[^>]*checked/.test(modalHtml), 'Yahoo is the default radio');
 assert.ok(modalHtml.indexOf('ticker-default-yahoo') < modalHtml.indexOf('ticker-default-finviz'), 'Yahoo is listed above Finviz');
 assert.ok(modalHtml.indexOf('ticker-default-finviz') < modalHtml.indexOf('ticker-default-google'), 'Finviz is listed above Google');
-assert.ok(css.includes('.ticker-default-modal__options .settings-modal__check-label{font-size:0.8rem}'), 'Yahoo, Finviz, and Google use 0.8rem');
+assert.ok(css.includes('.ticker-default-modal__options .settings-modal__check-label{font-size:1rem}'), 'Yahoo, Finviz, and Google use 1rem');
 assert.ok(configSrc.indexOf("'ticker-default-modal'") < configSrc.indexOf("'search-modal'"), 'Escape closes the default modal before Search');
 assert.ok(appSrc.includes("readDefaultTickerLookup"), 'Enter uses the saved default finance search');
 

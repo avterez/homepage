@@ -263,7 +263,7 @@ body{position:relative;z-index:0}
 .ticker-default-modal__panel{width:min(22rem,calc(100vw - 2rem));max-width:22rem}
 .ticker-default-modal__body{padding:1.25rem 1.5rem 1rem}
 .ticker-default-modal__options{display:flex;flex-direction:column;align-items:flex-start;row-gap:0.55rem}
-.ticker-default-modal__options .settings-modal__check-label{font-size:0.8rem}
+.ticker-default-modal__options .settings-modal__check-label{font-size:1rem}
 .ticker-default-modal__footer{padding:1.25rem 1.5rem 1.5rem;border-top:1px solid var(--color-border)}
 .ticker-default-modal__footer-close{width:100%;padding-top:0.625rem;padding-bottom:0.625rem;font-size:0.875rem;line-height:1.25rem;font-weight:600;border-radius:1rem;border:1px solid var(--color-border-strong);cursor:pointer;background-color:var(--button-bg,#27251f);color:var(--text-color)}
 .ticker-default-modal__footer-close:hover{background-color:var(--btn-hover-bg);color:var(--active-text-color,#ffffff)}
