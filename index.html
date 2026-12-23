@@ -46,7 +46,7 @@
 		<link rel="preload" href="css/lucide/lucide.woff2?v=pr117-notebook-pen" as="font" type="font/woff2" crossorigin>
 		<link rel="preload" href="css/fontawesome/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
 		<link rel="preload" href="css/fontawesome/webfonts/fa-regular-400.woff2" as="font" type="font/woff2" crossorigin>
-		<link rel="preload" href="css/styles.css?v=pr117-ticker-notes" as="style">
+		<link rel="preload" href="css/styles.css?v=pr117-notes-top" as="style">
 
 		<!-- Critical CSS (FOUC / first paint) -->
 		<style>
@@ -74,7 +74,7 @@
 		</style>
 
 		<!-- Main CSS (blocking; avoid FOUC) -->
-		<link rel="stylesheet" href="css/styles.css?v=pr117-ticker-notes">
+		<link rel="stylesheet" href="css/styles.css?v=pr117-notes-top">
 		<link rel="stylesheet" href="css/lucide/lucide.css?v=pr117-notebook-pen">
 
 		<!-- FA subset async (~1.8KB vs full) -->
@@ -530,7 +530,7 @@
 
 		<!-- Ticker notes. Opened from the Search modal notebook button. -->
 		<div id="ticker-notes-modal"
-			class="ui-modal ui-modal--topmost ticker-notes-modal"
+			class="ui-modal ui-modal--top ui-modal--topmost ticker-notes-modal"
 			role="dialog" aria-modal="true" aria-labelledby="ticker-notes-modal-title">
 			<div onclick="event.stopImmediatePropagation()"
 				class="ui-modal__panel ticker-notes-modal__panel modal">

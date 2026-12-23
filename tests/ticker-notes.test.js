@@ -30,9 +30,11 @@ const notesStart = html.indexOf('<div id="ticker-notes-modal"');
 const notesHtml = html.slice(notesStart, html.indexOf('<div id="color-theme-modal"'));
 assert.ok(notesHtml.includes('icon-notebook-pen') && notesHtml.includes('Notes:'), 'the notes modal title is the notebook-pen icon and Notes:');
 assert.ok(notesHtml.includes('id="ticker-notes-input"') && notesHtml.includes('<textarea'), 'the notes modal body is a text box');
+assert.ok(notesHtml.includes('ui-modal--top'), 'the notes modal uses the top placement');
 assert.ok(configSrc.indexOf("'ticker-notes-modal'") < configSrc.indexOf("'search-modal'"), 'Escape closes Notes before Search');
 assert.ok(appSrc.includes("'ticker-notes-modal': closeTickerNotesModal"), 'Escape uses the notes close handler');
 assert.ok(css.includes('#ticker-notes-modal.is-open{z-index:220}'), 'the notes modal opens above Search');
+assert.ok(css.includes('.ticker-notes-modal.ui-modal--top{align-items:flex-start;padding-top:5vh}'), 'the notes modal starts at the 5% vertical mark');
 
 function makeEl(id, extra) {
     const listeners = {};

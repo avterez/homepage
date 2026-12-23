@@ -260,7 +260,8 @@ body{position:relative;z-index:0}
 .search-modal__ticker-gear .icon-settings,.search-modal__ticker-gear .icon-notebook-pen{font-size:1.15rem;line-height:1}
 .search-modal__ticker-gear:hover,.search-modal__ticker-gear:focus{background-color:var(--btn-hover-bg);color:var(--active-text-color,#ffffff);outline:none}
 #ticker-notes-modal.is-open{z-index:220}
-.ticker-notes-modal__panel{width:min(28rem,calc(100vw - 2rem));max-width:28rem}
+.ticker-notes-modal.ui-modal--top{align-items:flex-start;padding-top:5vh}
+.ticker-notes-modal__panel{width:min(28rem,calc(100vw - 2rem));max-width:28rem;max-height:calc(95vh - 1rem);max-height:calc(95dvh - 1rem)}
 .ticker-notes-modal__body{padding:1.25rem 1.5rem 1rem}
 .ticker-notes-modal__input{display:block;width:100%;min-height:12rem;box-sizing:border-box;resize:vertical;border:1px solid var(--color-border);border-radius:1rem;background-color:var(--textbox-bg,#18181b);color:var(--text-color);font:inherit;font-size:1rem;line-height:1.5rem;padding:0.75rem 1rem}
 .ticker-notes-modal__footer{padding:1.25rem 1.5rem 1.5rem;border-top:1px solid var(--color-border)}
