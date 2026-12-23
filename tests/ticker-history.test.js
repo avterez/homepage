@@ -32,6 +32,9 @@ const css = fs.readFileSync(path.join(__dirname, '..', 'css/styles.css'), 'utf8'
 assert.ok(css.includes('.search-modal__ticker-history-list{display:flex;flex-direction:column;position:absolute;right:1rem;left:auto;'), 'the listbox is absolutely positioned 1rem from the Search modal right border');
 assert.ok(css.includes('width:max-content'), 'the listbox is only as wide as its content');
 assert.ok(css.includes('padding:0.15rem 1.5rem'), 'each ticker has 0.15rem vertical padding and 1.5rem spacing on both sides');
+assert.ok(css.includes('margin:0 0 0 1.25rem'), 'the remove x sits 1.25rem to the right of the ticker');
+assert.ok(gsmodalSrc.includes('forgetTickerLookup'), 'clicking the x removes the ticker from history');
+assert.ok(gsmodalSrc.includes('launchTickerLookup'), 'choosing a ticker runs the selected default lookup');
 
 function makeEl(id, extra) {
     const listeners = {};
@@ -71,6 +74,7 @@ function makeEl(id, extra) {
 function loadHistory(seed) {
     const store = {};
     if (seed) store.startpage_ticker_history = JSON.stringify(seed);
+    store.startpage_ticker_lookup_default = 'finviz';
     const elements = {
         'search-modal': makeEl('search-modal'),
         'search-modal-input': makeEl('search-modal-input'),
@@ -90,11 +94,20 @@ function loadHistory(seed) {
         openUiModal: function () {},
         closeUiModal: function () {},
         restoreLinkSearchFocus: function () {},
-        setTimeout: function (fn) { fn(); }
+        setTimeout: function (fn) { fn(); },
+        launchTickerLookup: function (which) { context.launched = (context.launched || []).concat([which]); }
     };
     vm.createContext(context);
     vm.runInContext(gsmodalSrc, context);
     return { context: context, elements: elements, store: store };
+}
+
+function historyChoice(list, index) {
+    return list.children[index].children[0];
+}
+
+function historyRemove(list, index) {
+    return list.children[index].children[1];
 }
 
 const loaded = loadHistory(['MSFT', 'AAPL']);
@@ -117,20 +130,32 @@ loaded.elements['ticker-history-toggle'].dispatch('click');
 assert.strictEqual(loaded.elements['ticker-history-list'].hidden, false, 'the down arrow shows the listbox');
 assert.strictEqual(loaded.elements['ticker-history-toggle'].getAttribute('aria-expanded'), 'true');
 assert.strictEqual(loaded.elements['ticker-history-list'].children.length, 10);
-assert.strictEqual(loaded.elements['ticker-history-list'].children[0].textContent, 'T11');
+assert.strictEqual(historyChoice(loaded.elements['ticker-history-list'], 0).textContent, 'T11');
 assert.strictEqual(loaded.elements['ticker-history-list'].children[0].getAttribute('data-ticker'), 'T11');
+assert.strictEqual(historyRemove(loaded.elements['ticker-history-list'], 0).textContent, 'x', 'each ticker has an x to its right');
 
-loaded.elements['ticker-history-list'].children[0].click();
+historyChoice(loaded.elements['ticker-history-list'], 0).click();
 assert.strictEqual(loaded.elements['ticker-lookup-input'].value, 'T11');
 assert.strictEqual(loaded.elements['ticker-history-list'].hidden, true, 'choosing a ticker closes the listbox');
+assert.deepStrictEqual(loaded.context.launched, ['finviz'], 'choosing a ticker runs the selected default lookup');
 
 const one = loadHistory(['AAPL']);
 one.context.setTickerHistoryExpanded(true);
 assert.strictEqual(one.elements['ticker-history-list'].hidden, false);
 assert.strictEqual(one.elements['ticker-history-list'].children.length, 1, 'one stored ticker still renders as a listbox option');
-one.elements['ticker-history-list'].children[0].click();
+historyChoice(one.elements['ticker-history-list'], 0).click();
 assert.strictEqual(one.elements['ticker-lookup-input'].value, 'AAPL', 'clicking the only ticker fills the field');
 assert.strictEqual(one.elements['ticker-history-list'].hidden, true);
+
+const removable = loadHistory(['MSFT', 'AAPL', 'NVDA']);
+removable.context.setTickerHistoryExpanded(true);
+historyRemove(removable.elements['ticker-history-list'], 1).click();
+assert.deepStrictEqual(JSON.parse(removable.store.startpage_ticker_history), ['MSFT', 'NVDA'], 'clicking x removes that ticker');
+assert.strictEqual(removable.elements['ticker-history-list'].children.length, 2);
+assert.strictEqual(historyChoice(removable.elements['ticker-history-list'], 1).textContent, 'NVDA');
+assert.strictEqual(removable.elements['ticker-lookup-input'].value, '', 'removing a ticker does not fill the field');
+assert.strictEqual(removable.elements['ticker-history-list'].hidden, false, 'removing a ticker leaves the listbox open');
+assert.ok(!removable.context.launched, 'removing a ticker does not run a lookup');
 
 loaded.context.rememberTickerLookup('');
 assert.strictEqual(JSON.parse(loaded.store.startpage_ticker_history).length, 10, 'a blank ticker is not stored');

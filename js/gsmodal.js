@@ -25,21 +25,51 @@ function rememberTickerLookup(ticker) {
     } catch (e) { /* ignore quota / private mode */ }
 }
 
+function forgetTickerLookup(ticker) {
+    var symbol = String(ticker || '').trim().toUpperCase();
+    if (!symbol) return;
+    var next = readTickerHistory().filter(function (item) {
+        return item !== symbol;
+    });
+    try {
+        localStorage.setItem(TICKER_HISTORY_KEY, JSON.stringify(next));
+    } catch (e) { /* ignore quota / private mode */ }
+}
+
 function renderTickerHistoryList() {
     var list = document.getElementById('ticker-history-list');
     if (!list) return;
     var items = readTickerHistory();
     list.innerHTML = '';
     items.forEach(function (symbol) {
-        var option = document.createElement('button');
-        option.type = 'button';
+        var option = document.createElement('div');
         option.className = 'search-modal__ticker-history-option';
         option.setAttribute('role', 'option');
         option.setAttribute('data-ticker', symbol);
-        option.textContent = symbol;
-        option.addEventListener('click', function () {
+
+        var choice = document.createElement('button');
+        choice.type = 'button';
+        choice.className = 'search-modal__ticker-history-choice';
+        choice.textContent = symbol;
+        choice.addEventListener('click', function () {
             applyTickerHistoryChoice(symbol);
         });
+
+        var remove = document.createElement('button');
+        remove.type = 'button';
+        remove.className = 'search-modal__ticker-history-remove';
+        remove.setAttribute('aria-label', 'Remove ' + symbol);
+        remove.textContent = 'x';
+        remove.addEventListener('click', function (event) {
+            if (event && typeof event.preventDefault === 'function') event.preventDefault();
+            if (event && typeof event.stopPropagation === 'function') event.stopPropagation();
+            forgetTickerLookup(symbol);
+            renderTickerHistoryList();
+            positionTickerHistoryList();
+        });
+
+        option.appendChild(choice);
+        option.appendChild(remove);
         list.appendChild(option);
     });
 }
@@ -79,6 +109,9 @@ function applyTickerHistoryChoice(symbol) {
     input.value = ticker;
     input.focus();
     setTickerHistoryExpanded(false);
+    if (typeof launchTickerLookup === 'function') {
+        launchTickerLookup(typeof readDefaultTickerLookup === 'function' ? readDefaultTickerLookup() : 'yahoo');
+    }
 }
 
 function bindTickerHistory() {
