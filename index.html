@@ -46,7 +46,7 @@
 		<link rel="preload" href="css/lucide/lucide.woff2?v=pr75-settings-icons" as="font" type="font/woff2" crossorigin>
 		<link rel="preload" href="css/fontawesome/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
 		<link rel="preload" href="css/fontawesome/webfonts/fa-regular-400.woff2" as="font" type="font/woff2" crossorigin>
-		<link rel="preload" href="css/styles.css?v=pr117-last-10" as="style">
+		<link rel="preload" href="css/styles.css?v=pr117-last-10b" as="style">
 
 		<!-- Critical CSS (FOUC / first paint) -->
 		<style>
@@ -74,7 +74,7 @@
 		</style>
 
 		<!-- Main CSS (blocking; avoid FOUC) -->
-		<link rel="stylesheet" href="css/styles.css?v=pr117-last-10">
+		<link rel="stylesheet" href="css/styles.css?v=pr117-last-10b">
 		<link rel="stylesheet" href="css/lucide/lucide.css?v=pr75-settings-icons">
 
 		<!-- FA subset async (~1.8KB vs full) -->
@@ -432,11 +432,11 @@
 								</svg>
 							</button>
 						</h4>
-						<select id="ticker-history-list"
+						<div id="ticker-history-list"
 							class="search-modal__ticker-history-list"
-							size="10"
+							role="listbox"
 							hidden
-							aria-label="Last 10 ticker symbols"></select>
+							aria-label="Last 10 ticker symbols"></div>
 						<form id="ticker-lookup-form" class="search-modal__form">
 							<div class="search-modal__field">
 								<div class="search-modal__icon" aria-hidden="true"><i class="icon-chart-spline"></i></div>
@@ -1875,7 +1875,7 @@
 		<script defer src="js/quotes.js"></script>
 		<script defer src="js/addeditlink.js?v=pr116-stale"></script>
 		<script defer src="js/settingsmodal.js?v=pr111-file-url"></script>
-		<script defer src="js/gsmodal.js?v=pr117-last-10"></script>
+		<script defer src="js/gsmodal.js?v=pr117-last-10b"></script>
 		<script defer src="js/founders.js?v=pr107-founders-day"></script>
 		<script defer src="js/app.js?v=pr117-last-10"></script>
 		<script defer src="js/script.js"></script>

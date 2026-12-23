@@ -23,7 +23,7 @@ assert.ok(titleHtml.includes('>Last 10<'), 'Last 10 is on the Ticker Lookup titl
 assert.ok(titleHtml.includes('search-modal__ticker-history-chevron--down'), 'Last 10 uses the same down chevron as Position');
 assert.ok(titleHtml.includes('id="ticker-history-toggle"'), 'the Last 10 control is a toggle');
 assert.ok(
-    /id="ticker-history-list"[\s\S]*hidden/.test(searchHtml),
+    /id="ticker-history-list"[\s\S]*role="listbox"[\s\S]*hidden/.test(searchHtml),
     'the Last 10 listbox starts hidden'
 );
 assert.ok(appSrc.includes('rememberTickerLookup(ticker)'), 'a ticker lookup records the symbol');
@@ -38,6 +38,7 @@ function makeEl(id, extra) {
         size: 1,
         attrs: {},
         children: [],
+        textContent: '',
         focused: false,
         focus: function () { this.focused = true; },
         getAttribute: function (name) { return this.attrs[name] == null ? null : this.attrs[name]; },
@@ -49,7 +50,8 @@ function makeEl(id, extra) {
         dispatch: function (type, event) {
             (listeners[type] || []).forEach(function (fn) { fn(event || { preventDefault: function () {} }); });
         },
-        appendChild: function (child) { this.children.push(child); }
+        appendChild: function (child) { this.children.push(child); },
+        click: function () { this.dispatch('click'); }
     }, extra || {});
     Object.defineProperty(el, 'innerHTML', {
         get: function () { return this._html || ''; },
@@ -110,12 +112,20 @@ loaded.elements['ticker-history-toggle'].dispatch('click');
 assert.strictEqual(loaded.elements['ticker-history-list'].hidden, false, 'the down arrow shows the listbox');
 assert.strictEqual(loaded.elements['ticker-history-toggle'].getAttribute('aria-expanded'), 'true');
 assert.strictEqual(loaded.elements['ticker-history-list'].children.length, 10);
-assert.strictEqual(loaded.elements['ticker-history-list'].children[0].value, 'T11');
+assert.strictEqual(loaded.elements['ticker-history-list'].children[0].textContent, 'T11');
+assert.strictEqual(loaded.elements['ticker-history-list'].children[0].getAttribute('data-ticker'), 'T11');
 
-loaded.elements['ticker-history-list'].value = 'T11';
-loaded.elements['ticker-history-list'].dispatch('change');
+loaded.elements['ticker-history-list'].children[0].click();
 assert.strictEqual(loaded.elements['ticker-lookup-input'].value, 'T11');
 assert.strictEqual(loaded.elements['ticker-history-list'].hidden, true, 'choosing a ticker closes the listbox');
+
+const one = loadHistory(['AAPL']);
+one.context.setTickerHistoryExpanded(true);
+assert.strictEqual(one.elements['ticker-history-list'].hidden, false);
+assert.strictEqual(one.elements['ticker-history-list'].children.length, 1, 'one stored ticker still renders as a listbox option');
+one.elements['ticker-history-list'].children[0].click();
+assert.strictEqual(one.elements['ticker-lookup-input'].value, 'AAPL', 'clicking the only ticker fills the field');
+assert.strictEqual(one.elements['ticker-history-list'].hidden, true);
 
 loaded.context.rememberTickerLookup('');
 assert.strictEqual(JSON.parse(loaded.store.startpage_ticker_history).length, 10, 'a blank ticker is not stored');

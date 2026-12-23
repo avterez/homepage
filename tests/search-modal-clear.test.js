@@ -57,7 +57,7 @@ assert.ok(!searchHtml.includes('Google Financial Search') && !searchHtml.include
 assert.ok(!searchHtml.includes('id="yahoo-finance-input"') && !searchHtml.includes('Yahoo Finance'), 'the Yahoo Finance field is replaced by Ticker Lookup');
 assert.ok(searchHtml.includes('id="ticker-lookup-title"') && searchHtml.includes('>Ticker Lookup<'), 'Ticker Lookup replaces the finance sections');
 assert.ok(searchHtml.includes('id="ticker-history-toggle"') && searchHtml.includes('>Last 10<'), 'Last 10 sits on the Ticker Lookup row');
-assert.ok(searchHtml.includes('id="ticker-history-list"') && searchHtml.includes('aria-label="Last 10 ticker symbols"'), 'the Last 10 listbox is in the Search modal');
+assert.ok(searchHtml.includes('id="ticker-history-list"') && searchHtml.includes('role="listbox"') && searchHtml.includes('aria-label="Last 10 ticker symbols"'), 'the Last 10 listbox is in the Search modal');
 assert.ok(
     searchHtml.indexOf('>Ticker Lookup<') < searchHtml.indexOf('>Last 10<') &&
     searchHtml.indexOf('>Last 10<') < searchHtml.indexOf('id="ticker-history-list"'),

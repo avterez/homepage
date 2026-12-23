@@ -31,12 +31,17 @@ function renderTickerHistoryList() {
     var items = readTickerHistory();
     list.innerHTML = '';
     items.forEach(function (symbol) {
-        var option = document.createElement('option');
-        option.value = symbol;
+        var option = document.createElement('button');
+        option.type = 'button';
+        option.className = 'search-modal__ticker-history-option';
+        option.setAttribute('role', 'option');
+        option.setAttribute('data-ticker', symbol);
         option.textContent = symbol;
+        option.addEventListener('click', function () {
+            applyTickerHistoryChoice(symbol);
+        });
         list.appendChild(option);
     });
-    list.size = Math.max(items.length, 1);
 }
 
 function setTickerHistoryExpanded(open) {
@@ -50,11 +55,11 @@ function setTickerHistoryExpanded(open) {
     }
 }
 
-function applyTickerHistoryChoice() {
-    var list = document.getElementById('ticker-history-list');
+function applyTickerHistoryChoice(symbol) {
     var input = document.getElementById('ticker-lookup-input');
-    if (!list || !input || !list.value) return;
-    input.value = list.value;
+    var ticker = String(symbol || '').trim().toUpperCase();
+    if (!input || !ticker) return;
+    input.value = ticker;
     input.focus();
     setTickerHistoryExpanded(false);
 }
@@ -71,12 +76,6 @@ function bindTickerHistory() {
     }
     if (list && list.getAttribute('data-history-bound') !== '1') {
         list.setAttribute('data-history-bound', '1');
-        list.addEventListener('change', applyTickerHistoryChoice);
-        list.addEventListener('click', function (event) {
-            if (event && event.target && String(event.target.tagName || '').toUpperCase() === 'OPTION') {
-                applyTickerHistoryChoice();
-            }
-        });
     }
 }
 
