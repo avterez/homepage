@@ -59,7 +59,10 @@ function renderTickerHistoryList() {
         remove.type = 'button';
         remove.className = 'search-modal__ticker-history-remove';
         remove.setAttribute('aria-label', 'Remove ' + symbol);
-        remove.textContent = 'x';
+        var removeIcon = document.createElement('i');
+        removeIcon.className = 'fa-solid fa-times';
+        removeIcon.setAttribute('aria-hidden', 'true');
+        remove.appendChild(removeIcon);
         remove.addEventListener('click', function (event) {
             if (event && typeof event.preventDefault === 'function') event.preventDefault();
             if (event && typeof event.stopPropagation === 'function') event.stopPropagation();
